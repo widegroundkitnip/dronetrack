@@ -17,7 +17,7 @@ python -m pip install -e ".[dev]"
 python -m pytest -rs
 ```
 
-The tests generate their own inputs. The recording tests use `ffmpeg` and `ffprobe` when both are on your `PATH`. The ViTTrack test needs a local model and a compatible runtime.
+The recording tests generate their own clips. Both Python jobs in CI install and check `ffmpeg` and `ffprobe`. Locally, pytest skips the recording tests if either tool is missing from your `PATH`. The ViTTrack test needs a separate model and a compatible runtime.
 
 This example moves a textured square six pixels to the right. The tracker sees two grayscale images and gets the box only for the first one.
 
@@ -57,6 +57,8 @@ dronetrack input.mp4 --box 48,60,24,24 --fps 30 --max-frames 30 --out reports/tr
 Use a separate report path. `dronetrack` and `dronetrack_edge` reject the recording, model files and links to those inputs as report destinations. They create missing report directories and replace an earlier report only after the run succeeds. If FFmpeg fails, returns an incomplete frame or produces no frames, the command exits with an error. Check the exit status before reading the report.
 
 Python uses FFmpeg for recordings by default, including with `--downscale`. `--realtime` switches even a local file to OpenCV and can drop frames. Install `opencv-python` for that option, live capture or `--display`. The C++ runner accepts local recordings only.
+
+`--downscale` takes a target width in pixels. Resizing only happens when the target is positive and smaller than the input width. Python and the C++ library keep each resized dimension at 32 pixels or more. For example, asking for a width of 16 on a 60 × 40 frame gives 32 × 32. The C++ runner requests even dimensions from FFmpeg without that minimum.
 
 The Python CLI stops with an error if a camera disconnects or the threaded reader waits two seconds without a frame. It keeps the previous report. In the Python API, `LatestFrameCapture.read()` raises `TimeoutError` if the wait expires. You can retry the read. A failed camera read raises `RuntimeError`; the end of a local file returns `None`. The tracker omits camera URLs from its errors, but camera drivers can write their own diagnostics.
 

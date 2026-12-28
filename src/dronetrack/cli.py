@@ -119,7 +119,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--box", default=None, help="Initial bounding box as x,y,w,h (omit for cold-start with --weights)")
     ap.add_argument("--fps", type=float, default=30.0, help="Nominal frame rate (used for offline files)")
     ap.add_argument("--max-frames", type=int, default=0, help="Optional frame limit")
-    ap.add_argument("--downscale", type=int, default=0, help="Optional max input width (e.g. 640 or 960 for IoT speed)")
+    ap.add_argument("--downscale", type=int, default=0,
+                    help="Target width in pixels (0 disables resizing; minimum 32 pixels per resized dimension)")
     ap.add_argument("--realtime", action="store_true", help="Drop stale frames via threaded capture (auto-enabled for live streams)")
     ap.add_argument("--display", action="store_true", help="Render live OpenCV HUD window (press q to quit)")
     ap.add_argument("--matcher", default="ncc", choices=("ncc", "vit"), help="Visual matcher backend")

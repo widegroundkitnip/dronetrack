@@ -33,8 +33,10 @@ class LiveFrame:
 def downscale_frame(
     frame: np.ndarray, max_width: int = 0
 ) -> tuple[np.ndarray, float, float]:
-    """Optionally downscale a frame to at most ``max_width`` pixels wide.
+    """Resize only when ``0 < max_width < frame width``.
 
+    Each resized dimension is at least 32 pixels. This can exceed the requested
+    width or change the aspect ratio of a small frame.
     Returns ``(resized, scale_x, scale_y)`` where multiplying tracked boxes by
     ``(scale_x, scale_y)`` maps back to original sensor pixel coordinates.
     """

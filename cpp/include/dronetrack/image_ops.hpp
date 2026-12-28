@@ -25,7 +25,9 @@ struct LetterboxMeta {
 /// Convert RGB or BGR interleaved uint8 frame to single-channel luma uint8.
 ImageU8 to_grayscale(const uint8_t* src, int w, int h, int channels, bool is_bgr = true);
 
-/// Bilinear downscale to max_width (aspect-preserving, even dimensions).
+/// Resize with bilinear interpolation when 0 < max_width < src.width.
+/// Resized dimensions are even and at least 32 pixels each. Rounding and the
+/// minimum can change the aspect ratio or exceed a requested width below 32.
 /// Returns {downscaled_image, {scale_x, scale_y}} mapping downscaled coords back to native.
 std::pair<ImageU8, std::pair<double, double>> downscale_frame(const ImageU8& src, int max_width);
 
@@ -42,7 +44,7 @@ std::pair<double, double> estimate_shift_coarse(
     const ImageU8& prev_gray, const ImageU8& curr_gray, int max_shift = 24
 );
 
-/// 3-channel camera-motion-compensated temporal frame buffer: [I_t, |I_t - I_{t-far}|, |I_t - I_{t-near}|].
+/// RGB channels: current frame, aligned near frame, aligned far frame.
 class TemporalFrameBuffer {
 public:
     TemporalFrameBuffer(int lag_far = 4, int lag_near = 1);
