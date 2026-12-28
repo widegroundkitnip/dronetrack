@@ -1,5 +1,7 @@
 # dronetrack
 
+[![CI](https://github.com/widegroundkitnip/dronetrack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/widegroundkitnip/dronetrack/actions/workflows/ci.yml)
+
 Track small objects in visible and thermal video with Python or C++20. The Python tracker needs only NumPy when you give it a box in the first frame. It reports when it has a new match, when it is predicting through a gap and when it has lost the object.
 
 ![A drone crosses the sky on the left. The tracker rejects a helicopter on the right.](assets/demo_multiclass_reject.gif)
